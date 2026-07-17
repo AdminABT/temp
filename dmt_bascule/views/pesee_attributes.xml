@@ -1,0 +1,266 @@
+<odoo>
+    <data>
+        
+        <record model="ir.actions.act_window" id="dmt_bascule.action_window_caracteristique">
+            <field name="name">caracteristique</field>
+            <field name="res_model">dmt_bascule.caracteristique</field>
+            <field name="view_mode">list,form</field>
+        </record>
+        
+        <record id="dmt_bascule.view_caracteristique" model="ir.ui.view">
+            <field name="model">dmt_bascule.caracteristique</field>
+            <field name="name">Default form view for caracteristique</field>
+            <field name="type">form</field>
+            <field name="active" eval="True"/>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet string="Caracteristiques">
+                        <group>
+                            <field name="id"/>
+                            <field name="name"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+       
+        <record id="dmt_bascule.default_list_view_caracteristique" model="ir.ui.view">
+            <field name="active" eval="True"/>
+            <field name="model">dmt_bascule.caracteristique</field>
+            <field name="name">Default list view for Caracteristiques</field>
+            <field name="type">list</field>
+            <field name="arch" type="xml">
+                <list string="Caracteristiques">
+                    <field name="id"/>
+                    <field name="name"/>
+                </list>
+            </field>
+        </record>        
+        <record model="ir.actions.act_window" id="dmt_bascule.action_window_qualite">
+            <field name="name">qualite</field>
+            <field name="res_model">dmt_bascule.qualite</field>
+            <field name="view_mode">list,form</field>
+        </record>
+        
+        <record id="dmt_bascule.view_qualite" model="ir.ui.view">
+            <field name="model">dmt_bascule.qualite</field>
+            <field name="name">Default form view for qualite</field>
+            <field name="type">form</field>
+            <field name="active" eval="True"/>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet string="Qualitées">
+                        <group>
+                            <field name="id"/>
+                            <field name="name"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+       
+        <record id="dmt_bascule.default_list_view_qualite" model="ir.ui.view">
+            <field name="active" eval="True"/>
+            <field name="model">dmt_bascule.qualite</field>
+            <field name="name">Default list view for qualite</field>
+            <field name="type">list</field>
+            <field name="arch" type="xml">
+                <list string="Qualitées">
+                    <field name="id"/>
+                    <field name="name"/>
+                </list>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="dmt_bascule.action_window_producttype">
+            <field name="name">producttype</field>
+            <field name="res_model">dmt_bascule.producttype</field>
+            <field name="view_mode">list,form</field>
+        </record>
+        
+        <record id="dmt_bascule.view_producttype" model="ir.ui.view">
+            <field name="model">dmt_bascule.producttype</field>
+            <field name="name">Default form view for producttype</field>
+            <field name="type">form</field>
+            <field name="active" eval="True"/>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet string="Producttype">
+                        <group>
+                            <field name="id"/>
+                            <field name="name"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+       
+        <record id="dmt_bascule.default_list_view_producttype" model="ir.ui.view">
+            <field name="active" eval="True"/>
+            <field name="model">dmt_bascule.producttype</field>
+            <field name="name">Default list view for producttype</field>
+            <field name="type">list</field>
+            <field name="arch" type="xml">
+                <list string="Producttype">
+                    <field name="id"/>
+                    <field name="name"/>
+                </list>
+            </field>
+        </record>
+        
+        <record model="ir.actions.act_window" id="dmt_bascule.action_window_conditionnement">
+            <field name="name">conditionnement</field>
+            <field name="res_model">dmt_bascule.conditionnement</field>
+            <field name="view_mode">list,form</field>
+        </record>
+        
+        <record id="dmt_bascule.view_conditionnement" model="ir.ui.view">
+            <field name="model">dmt_bascule.conditionnement</field>
+            <field name="name">Default form view for conditionnement</field>
+            <field name="type">form</field>
+            <field name="active" eval="True"/>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet string="Conditionnements">
+                        <group>
+                            <field name="id"/>
+                            <field name="name"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+       
+        <record id="dmt_bascule.default_list_view_conditionnement" model="ir.ui.view">
+            <field name="active" eval="True"/>
+            <field name="model">dmt_bascule.conditionnement</field>
+            <field name="name">Default list view for conditionnement</field>
+            <field name="type">list</field>
+            <field name="arch" type="xml">
+                <list string="Conditionnements">
+                    <field name="id"/>
+                    <field name="name"/>
+                </list>
+            </field>
+        </record>
+<record model="ir.actions.act_window" id="dmt_bascule.action_window_emplacement">
+            <field name="name">emplacement</field>
+            <field name="res_model">dmt_bascule.emplacement</field>
+            <field name="view_mode">list,form</field>
+        </record>
+        
+        <record id="dmt_bascule.view_emplacement" model="ir.ui.view">
+            <field name="model">dmt_bascule.emplacement</field>
+            <field name="name">Default form view for emplacement</field>
+            <field name="type">form</field>
+            <field name="active" eval="True"/>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet string="Emplacements">
+                        <group>
+                            <field name="id"/>
+                            <field name="name"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+       
+        <record id="dmt_bascule.default_list_view_emplacement" model="ir.ui.view">
+            <field name="active" eval="True"/>
+            <field name="model">dmt_bascule.emplacement</field>
+            <field name="name">Default list view for emplacement</field>
+            <field name="type">list</field>
+            <field name="arch" type="xml">
+                <list string="Emplacements">
+                    <field name="id"/>
+                    <field name="name"/>
+                </list>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="dmt_bascule.action_window_transporttype">
+            <field name="name">Types de Transport</field>
+            <field name="res_model">dmt_bascule.transporttype</field>
+            <field name="view_mode">list,form</field>
+        </record>
+        
+        <record id="dmt_bascule.view_transporttype" model="ir.ui.view">
+            <field name="model">dmt_bascule.transporttype</field>
+            <field name="name">Default form view for transporttype</field>
+            <field name="type">form</field>
+            <field name="active" eval="True"/>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet string="Types de Transport">
+                        <group>
+                            <field name="id"/>
+                            <field name="name"/>
+                            <field name="stock_direction"/>
+                            <field name="report_section"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+       
+        <record id="dmt_bascule.default_list_view_transporttype" model="ir.ui.view">
+            <field name="active" eval="True"/>
+            <field name="model">dmt_bascule.transporttype</field>
+            <field name="name">Default list view for transporttype</field>
+            <field name="type">list</field>
+            <field name="arch" type="xml">
+                <list string="Types de Transport">
+                    <field name="id"/>
+                    <field name="name"/>
+                    <field name="stock_direction"/>
+                    <field name="report_section"/>
+                </list>
+            </field>
+        </record>
+        
+        <record model="ir.actions.act_window" id="dmt_bascule.action_window_transportmode">
+            <field name="name">Modes de Transport</field>
+            <field name="res_model">dmt_bascule.transportmode</field>
+            <field name="view_mode">list,form</field>
+        </record>
+        
+        <record id="dmt_bascule.view_transportmode" model="ir.ui.view">
+            <field name="model">dmt_bascule.transportmode</field>
+            <field name="name">Default form view for transportmode</field>
+            <field name="type">form</field>
+            <field name="active" eval="True"/>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet string="Modes de Transport">
+                        <group>
+                            <field name="id"/>
+                            <field name="name"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+       
+        <record id="dmt_bascule.default_list_view_transportmode" model="ir.ui.view">
+            <field name="active" eval="True"/>
+            <field name="model">dmt_bascule.transportmode</field>
+            <field name="name">Default list view for transportmode</field>
+            <field name="type">list</field>
+            <field name="arch" type="xml">
+                <list string="Modes de Transport">
+                    <field name="id"/>
+                    <field name="name"/>
+
+                </list>
+            </field>
+        </record>
+        
+    </data>
+</odoo>

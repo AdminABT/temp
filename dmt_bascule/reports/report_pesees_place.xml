@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformat_pesees_place_landscape" model="report.paperformat">
+        <field name="name">Pesées emplacement - A4 Landscape</field>
+        <field name="default" eval="False"/>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">8</field>
+        <field name="margin_bottom">8</field>
+        <field name="margin_left">6</field>
+        <field name="margin_right">6</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_pesees_place" model="ir.actions.report">
+        <field name="name">Pesées par emplacement</field>
+        <field name="model">dmt_bascule.pesees.report.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">dmt_bascule.x_pesees_place</field>
+        <field name="report_file">dmt_bascule.x_pesees_place</field>
+        <field name="paperformat_id" ref="paperformat_pesees_place_landscape"/>
+        <field name="print_report_name">'Pesees_%s_%s' % (object.code_emplac.display_name.replace(' ', '_'), object.date_pesee)</field>
+    </record>
+
+    <template id="report_pesees_place_document">
+        <t t-call="web.html_container">
+            <t t-call="web.basic_layout">
+                <div class="page dmt-pesees-report">
+                    <style>
+                        .dmt-pesees-report {
+                            font-family: Arial, Helvetica, sans-serif;
+                            font-size: 7px;
+                            color: #111827;
+                        }
+                        .report-title {
+                            text-align: center;
+                            font-size: 16px;
+                            font-weight: 700;
+                            margin-bottom: 4px;
+                        }
+                        .report-subtitle {
+                            text-align: center;
+                            font-size: 11px;
+                            margin-bottom: 8px;
+                        }
+                        .meta-table {
+                            width: 100%;
+                            border-collapse: collapse;
+                            margin-bottom: 8px;
+                        }
+                        .meta-table td {
+                            border: none;
+                            padding: 2px 4px;
+                            font-size: 10px;
+                        }
+                        .pesees-table {
+                            width: 100%;
+                            border-collapse: collapse;
+                            table-layout: fixed;
+                        }
+                        .pesees-table th {
+                            background: #e5e7eb;
+                            border: 1px solid #4b5563;
+                            padding: 4px 3px;
+                            font-size: 6.5px;
+                            font-weight: 700;
+                            text-align: center;
+                            vertical-align: middle;
+                        }
+                        .pesees-table td {
+                            border: 1px solid #6b7280;
+                            padding: 3px 3px;
+                            font-size: 6.5px;
+                            vertical-align: middle;
+                            overflow-wrap: break-word;
+                        }
+                        .text-center { text-align: center; }
+                        .text-right { text-align: right; }
+                        .nowrap { white-space: nowrap; }
+                        .total-row td {
+                            background: #f3f4f6;
+                            font-weight: 700;
+                        }
+                    </style>
+
+                    <div class="report-title">Pesée Avec Emplacement DMT et Destination</div>
+                    <div class="report-subtitle">
+                        Emplacement : <strong><t t-esc="emplacement_name"/></strong>
+                        - Date : <strong><t t-esc="date_label"/></strong>
+                    </div>
+
+                    <table class="pesees-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 8%;">Client</th>
+                                <th style="width: 6%;">Produit</th>
+                                <th style="width: 6%;">Caractéristiques</th>
+                                <th style="width: 5%;">Qualité</th>
+                                <th style="width: 6%;">Conditionnement</th>
+                                <th style="width: 6%;">Emplacement</th>
+                                <th style="width: 3%;">Sens</th>
+                                <th style="width: 6%;">Destination</th>
+                                <th style="width: 5%;">Date 1</th>
+                                <th style="width: 4%;">Bascule ID</th>
+                                <th style="width: 5%;">Véhicule</th>
+                                <th style="width: 7%;">Transporteur</th>
+                                <th style="width: 6%;">Ss-traitant</th>
+                                <th style="width: 5%;">Contact</th>
+                                <th style="width: 6%;">Origine</th>
+                                <th style="width: 6%;">Destination</th>
+                                <th style="width: 5%;">Date 1</th>
+                                <th style="width: 5%;">Date 2</th>
+                                <th style="width: 3%;">Sens</th>
+                                <th style="width: 5%;">Poids</th>
+                                <th style="width: 5%;">Net</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="lines" t-as="line">
+                                <td><t t-esc="line['client']"/></td>
+                                <td><t t-esc="line['produit']"/></td>
+                                <td><t t-esc="line['caracteristique']"/></td>
+                                <td><t t-esc="line['qualite']"/></td>
+                                <td><t t-esc="line['conditionnement']"/></td>
+                                <td><t t-esc="line['emplacement']"/></td>
+                                <td class="text-center"><strong><t t-esc="line['sens']"/></strong></td>
+                                <td><t t-esc="line['destination']"/></td>
+                                <td class="text-center nowrap"><t t-esc="line['date1']"/></td>
+                                <td class="text-center"><t t-esc="line['basculeid']"/></td>
+                                <td class="text-center"><t t-esc="line['vehicule']"/></td>
+                                <td><t t-esc="line['transporteur']"/></td>
+                                <td><t t-esc="line['sous_traitant']"/></td>
+                                <td><t t-esc="line['contact']"/></td>
+                                <td><t t-esc="line['origine']"/></td>
+                                <td><t t-esc="line['destination']"/></td>
+                                <td class="text-center nowrap"><t t-esc="line['date1']"/></td>
+                                <td class="text-center nowrap"><t t-esc="line['date2']"/></td>
+                                <td class="text-center"><strong><t t-esc="line['sens']"/></strong></td>
+                                <td class="text-right"><t t-esc="line['poids']"/></td>
+                                <td class="text-right"><t t-esc="line['net']"/></td>
+                            </tr>
+                            <tr t-if="not lines">
+                                <td colspan="21" class="text-center">Aucune pesée trouvée.</td>
+                            </tr>
+                            <tr class="total-row" t-if="lines">
+                                <td colspan="19" class="text-right">Total Entrées (E)</td>
+                                <td class="text-right"><t t-esc="total_entree"/></td>
+                                <td></td>
+                            </tr>
+                            <tr class="total-row" t-if="lines">
+                                <td colspan="19" class="text-right">Total Retours / Sorties (R)</td>
+                                <td class="text-right"><t t-esc="total_retour"/></td>
+                                <td></td>
+                            </tr>
+                            <tr class="total-row" t-if="lines">
+                                <td colspan="19" class="text-right">Solde (E - R)</td>
+                                <td class="text-right"><t t-esc="solde"/></td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,55 @@
+<odoo>
+    <record id="transportmode_truck" model="dmt_bascule.transportmode">
+        <field name="sequence">10</field>
+        <field name="name">CAMION</field>
+    </record>
+    <record id="transportmode_barge" model="dmt_bascule.transportmode">
+        <field name="sequence">20</field>
+        <field name="name">BARGE</field>
+    </record>
+    <record id="transportmode_vessel" model="dmt_bascule.transportmode">
+        <field name="sequence">30</field>
+        <field name="name">BATEAU</field>
+    </record>
+    <record id="transportmode_transfer" model="dmt_bascule.transportmode">
+        <field name="sequence">40</field>
+        <field name="name">TRANSFERT</field>
+    </record>
+
+    <record id="transporttype_entry" model="dmt_bascule.transporttype">
+        <field name="sequence">10</field>
+        <field name="name">ENTREE</field>
+        <field name="stock_direction">positive</field>
+        <field name="report_section">entry</field>
+    </record>
+    <record id="transporttype_output" model="dmt_bascule.transporttype">
+        <field name="sequence">20</field>
+        <field name="name">SORTIE</field>
+        <field name="stock_direction">negative</field>
+        <field name="report_section">output</field>
+    </record>
+    <record id="transporttype_transfer_in" model="dmt_bascule.transporttype">
+        <field name="sequence">30</field>
+        <field name="name">TRANSFERT ENTREE</field>
+        <field name="stock_direction">positive</field>
+        <field name="report_section">transfer_in</field>
+    </record>
+    <record id="transporttype_transfer_out" model="dmt_bascule.transporttype">
+        <field name="sequence">40</field>
+        <field name="name">TRANSFERT SORTIE</field>
+        <field name="stock_direction">negative</field>
+        <field name="report_section">transfer_out</field>
+    </record>
+    <record id="transporttype_adjust_plus" model="dmt_bascule.transporttype">
+        <field name="sequence">50</field>
+        <field name="name">REGUL +</field>
+        <field name="stock_direction">positive</field>
+        <field name="report_section">adjust_plus</field>
+    </record>
+    <record id="transporttype_adjust_minus" model="dmt_bascule.transporttype">
+        <field name="sequence">60</field>
+        <field name="name">REGUL -</field>
+        <field name="stock_direction">negative</field>
+        <field name="report_section">adjust_minus</field>
+    </record>
+</odoo>

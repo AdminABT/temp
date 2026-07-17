@@ -1,0 +1,107 @@
+<odoo>
+    <data>
+        <record model="ir.actions.act_window" id="dmt_bascule.action_window_pesees">
+            <field name="name">Pesees</field>
+            <field name="res_model">dmt_bascule.pesees</field>
+            <field name="view_mode">list,form</field>
+        </record>
+        
+        <record id="dmt_bascule.view_pesees" model="ir.ui.view">
+            <field name="model">dmt_bascule.pesees</field>
+            <field name="name">Default form view for pesees</field>
+            <field name="type">form</field>
+            <field name="active" eval="True"/>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet string="Pesees">
+                        <group>
+                            <group>
+                                <field name="id"/>
+                                <field name="name"/>
+                                <field name="state"/>
+                                <field name="bascule_id"/>
+                                <field name="basculeid"/>
+                                <field name="reex"/>
+                                <field name="code_client"/>
+                                <field name="vehicule"/>    
+                                <field name="code_produit"/>
+                                <field name="code_caract"/>
+                                <field name="code_qualite"/>
+                                <field name="code_condit"/>
+                                <field name="code_emplac"/>
+                                <field name="nom_transp"/>
+                                <field name="nom_sstrait"/>
+                                <field name="nom_origin"/>
+                                <field name="nom_destin"/>
+                                <field name="numtac"/>
+                                <field name="poids_acquit"/>
+                                <field name="nom_contact"/>
+                                <field name="tare1"/>
+                                <field name="poids1"/>
+                                <field name="dsd1"/>
+                                <field name="date1"/>
+                                <field name="tare2"/>
+                                <field name="poids2"/>
+                                <field name="dsd2"/>
+                                <field name="date2"/>
+                                <field name="brut"/>
+                                <field name="tare"/>
+                                <field name="net"/>
+                                <field name="comments"/>
+                                <field name="datecrea"/>
+                                <field name="datemodif"/>
+                                <field name="nom_modifiedby"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+       
+        <record id="dmt_bascule.default_list_view_pesees" model="ir.ui.view">
+            <field name="active" eval="True"/>
+            <field name="model">dmt_bascule.pesees</field>
+            <field name="name">Default list view for pesees</field>
+            <field name="type">list</field>
+            <field name="arch" type="xml">
+                <list string="Pesees">
+                    <field name="name"/>
+                    <field name="state"/>
+                    <field name="bascule_id"/>
+                    <field name="basculeid"/>
+                    <field name="reex"/>
+                    <field name="code_client"/>
+                    <field name="vehicule"/>    
+                    <field name="code_produit"/>
+                    <field name="code_caract"/>
+                    <field name="code_qualite"/>
+                    <field name="code_condit"/>
+                    <field name="code_emplac"/>
+                    <field name="nom_transp"/>
+                    <field name="nom_sstrait"/>
+                    <field name="nom_origin"/>
+                    <field name="nom_destin"/>
+                    <field name="numtac"/>
+                    <field name="poids_acquit"/>
+                    <field name="nom_contact"/>
+                    <field name="tare1"/>
+                    <field name="poids1"/>
+                    <field name="dsd1"/>
+                    <field name="date1"/>
+                    <field name="tare2"/>
+                    <field name="poids2"/>
+                    <field name="dsd2"/>
+                    <field name="date2"/>
+                    <field name="brut"/>
+                    <field name="tare"/>
+                    <field name="net"/>
+                    <field name="comments"/>
+                    <field name="datecrea"/>
+                    <field name="datemodif"/>
+                    <field name="nom_modifiedby"/>
+                </list>
+            </field>
+        </record>
+    </data>
+</odoo>
